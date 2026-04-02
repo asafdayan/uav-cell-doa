@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from uav_doa.geometry import (
+from uav_cellular_doa_sim.geometry import (
     bearing,
     wrap_angle,
     angular_difference,

@@ -3,13 +3,13 @@
 
 import numpy as np
 
-from uav_doa.trajectory import generate_figure_eight
-from uav_doa.measurements import (
+from uav_cellular_doa_sim.trajectory import generate_figure_eight
+from uav_cellular_doa_sim.measurements import (
     build_gsm_environment,
     simulate_gsm_aoa_measurements,
 )
-from uav_doa.estimators import baseline_triangulation, run_ekf
-from uav_doa.plotting import plot_results
+from uav_cellular_doa_sim.estimators import baseline_triangulation, run_ekf
+from uav_cellular_doa_sim.plotting import plot_results
 
 
 def main():
@@ -58,7 +58,7 @@ def main():
     )
 
     # --- Simulate passive GSM AoA measurements ---
-    structured_meas, measurements, valid_mask = simulate_gsm_aoa_measurements(
+    structured_meas, measurements, valid_mask, confidences = simulate_gsm_aoa_measurements(
         uav_positions=positions,
         env=env,
         dt=dt,
@@ -84,6 +84,7 @@ def main():
         process_noise_pos=2.0,
         process_noise_vel=2.0,
         measurement_noise=0.05,
+        confidences=confidences,
     )
 
     # --- Results ---
@@ -125,9 +126,9 @@ def main():
         ekf_estimates=ekf_est,
         station_positions=station_positions,
         times=times,
-        save_path="doa_navigation_demo.png",
+        save_path="outputs/doa_navigation_demo.png",
     )
-    print("Plot saved to doa_navigation_demo.png")
+    print("Plot saved to outputs/doa_navigation_demo.png")
     import matplotlib
     if matplotlib.get_backend() != "agg":
         import matplotlib.pyplot as plt

@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "uav-doa"
+name = "uav-cellular-doa-sim"
 version = "0.1.0"
 description = "Passive GSM/2G DoA navigation simulator for UAVs in GNSS-denied environments"
 requires-python = ">=3.11"
@@ -17,4 +17,4 @@ dependencies = [
 dev = ["pytest>=7.4"]
 
 [tool.setuptools.packages.find]
-include = ["uav_doa*"]
+include = ["uav_cellular_doa_sim*"]

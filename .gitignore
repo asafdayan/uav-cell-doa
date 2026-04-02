@@ -29,4 +29,5 @@ ENV/
 Thumbs.db
 
 # Demo outputs
-*.png
+outputs/*.png
+outputs/*.json
