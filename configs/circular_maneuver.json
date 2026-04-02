@@ -1,0 +1,36 @@
+{
+    "seed": 42,
+    "dt": 0.5,
+
+    "bts_site_positions": [
+        [0.0, 0.0],
+        [1000.0, 0.0],
+        [1000.0, 1000.0],
+        [0.0, 1000.0]
+    ],
+    "sectors_per_site": 1,
+    "arfcn_start": 70,
+    "cell_id_start": 3000,
+    "bsic_start": 30,
+
+    "trajectory": {
+        "type": "circle",
+        "center": [500.0, 500.0],
+        "radius": 250.0,
+        "n_laps": 3,
+        "n_steps": 300
+    },
+
+    "measurement": {
+        "noise_std": 0.05,
+        "outlier_prob": 0.05,
+        "dropout_prob": 0.10,
+        "nlos_prob": 0.15
+    },
+
+    "ekf": {
+        "process_noise_pos": 2.0,
+        "process_noise_vel": 2.0,
+        "measurement_noise": 0.05
+    }
+}
